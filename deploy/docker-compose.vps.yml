@@ -1,0 +1,18 @@
+services:
+  cv-ma:
+    image: ghcr.io/w-tozz/cv-ma:latest
+    container_name: cv-ma-itozzi
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.cv-ma.rule=Host(`cv-ma.itozzi.co`)
+      - traefik.http.routers.cv-ma.entrypoints=websecure
+      - traefik.http.routers.cv-ma.tls=true
+      - traefik.http.routers.cv-ma.tls.certresolver=letsencrypt
+      - traefik.http.services.cv-ma.loadbalancer.server.port=80
+
+networks:
+  web:
+    external: true

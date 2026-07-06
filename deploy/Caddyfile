@@ -1,0 +1,4 @@
+cv-ma.itozzi.co {
+  encode zstd gzip
+  reverse_proxy cv-ma:80
+}

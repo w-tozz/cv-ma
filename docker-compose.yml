@@ -1,0 +1,9 @@
+services:
+  cv-ma:
+    build:
+      context: .
+    image: ghcr.io/w-tozz/cv-ma:latest
+    container_name: cv-ma-itozzi
+    restart: unless-stopped
+    ports:
+      - "${CV_MA_PORT:-8087}:80"
